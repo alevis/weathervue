@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 1rem;
+
+    /* Weather specific tokens */
+    --weather-sunny: 45 93% 58%;
+    --weather-cloudy: 220 14% 66%;
+    --weather-rainy: 217 91% 60%;
+    --weather-cold: 199 89% 70%;
+    --weather-warm: 38 92% 50%;
+    --weather-hot: 0 84% 60%;
+
+    /* Hero gradient for main weather card */
+    --hero-gradient: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(199, 89%, 55%) 50%, hsl(172, 66%, 50%) 100%);
+    
+    /* Gradients */
+    --gradient-sky: linear-gradient(180deg, hsl(217, 91%, 60%) 0%, hsl(199, 89%, 70%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(38, 92%, 50%) 0%, hsl(350, 80%, 60%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(220, 20%, 98%) 100%);
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsla(217, 91%, 60%, 0.15) 0%, transparent 70%);
+
+    /* Glass effect */
+    --glass-bg: hsla(0, 0%, 100%, 0.8);
+    --glass-border: hsla(220, 13%, 91%, 0.8);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Chart colors */
+    --chart-1: 217 91% 60%;
+    --chart-2: 38 92% 50%;
+    --chart-3: 172 66% 50%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 350 80% 60%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 7%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 7%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 217 91% 60%;
+
+    /* Weather specific tokens - dark mode */
+    --weather-sunny: 45 93% 65%;
+    --weather-cloudy: 220 14% 50%;
+    --weather-rainy: 217 91% 65%;
+    --weather-cold: 199 89% 60%;
+    --weather-warm: 38 92% 60%;
+    --weather-hot: 0 84% 55%;
+
+    /* Hero gradient for main weather card - dark */
+    --hero-gradient: linear-gradient(135deg, hsl(217, 91%, 35%) 0%, hsl(199, 60%, 25%) 50%, hsl(172, 50%, 20%) 100%);
+
+    /* Gradients - dark */
+    --gradient-sky: linear-gradient(180deg, hsl(224, 71%, 10%) 0%, hsl(217, 50%, 20%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(224, 71%, 12%) 0%, hsl(38, 50%, 20%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(224, 71%, 9%) 0%, hsl(224, 71%, 7%) 100%);
+    --gradient-glow: radial-gradient(ellipse at 50% 0%, hsla(217, 91%, 60%, 0.1) 0%, transparent 70%);
+
+    /* Glass effect - dark */
+    --glass-bg: hsla(224, 71%, 7%, 0.9);
+    --glass-border: hsla(215, 28%, 25%, 0.5);
+
+    /* Sidebar - dark */
+    --sidebar-background: 224 71% 5%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 28% 17%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 215 28% 17%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 
+      0 4px 6px -1px hsla(220, 13%, 0%, 0.05),
+      0 10px 15px -3px hsla(220, 13%, 0%, 0.08),
+      inset 0 1px 0 0 hsla(0, 0%, 100%, 0.1);
+  }
+
+  .hero-card {
+    background: var(--hero-gradient);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, hsla(0, 0%, 100%, 0.1) 0%, transparent 60%);
+    animation: shimmer 8s ease-in-out infinite;
+  }
+
+  .hero-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to top, hsla(0, 0%, 0%, 0.15), transparent);
+    pointer-events: none;
+  }
+
+  .weather-gradient {
+    background: var(--gradient-sky);
+  }
+
+  .sunset-gradient {
+    background: var(--gradient-sunset);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: 
+      0 1px 3px hsla(220, 13%, 0%, 0.04),
+      0 4px 6px -1px hsla(220, 13%, 0%, 0.04);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 4px 6px -1px hsla(220, 13%, 0%, 0.06),
+      0 10px 15px -3px hsla(220, 13%, 0%, 0.08);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--card-accent, hsl(var(--primary))), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  .glow-effect {
+    position: relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: var(--hero-gradient);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: blur(12px);
+    z-index: -1;
+  }
+
+  .glow-effect:hover::before {
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 4s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(10%, 10%) rotate(5deg);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsla(217, 91%, 60%, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px hsla(217, 91%, 60%, 0.6));
+  }
+}
